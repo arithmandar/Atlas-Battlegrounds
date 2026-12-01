@@ -14,9 +14,11 @@ if not Client.isForever then
 end
 
 local BZ = Atlas_GetLocaleLibBabble("LibBabble-SubZone-3.0")
-local BF = Atlas_GetLocaleLibBabble("LibBabble-Faction-3.0")
 local L = LibStub("AceLocale-3.0"):GetLocale(private.addon_name)
 local ALC = LibStub("AceLocale-3.0"):GetLocale("Atlas")
+
+local faction = UnitFactionGroup("player")
+local isAlliance = (faction == "Alliance")
 
 local data = {}
 private.data = data
@@ -35,39 +37,53 @@ local YLOW = labelcolors.YLOW
 local INDENT = labelcolors.INDENT
 local BULLET = labelcolors.BULLET
 
+-- local helper functions
+local function getFactionName(factionName, factionID)
+	return Atlas:GetFactionName(factionName, factionID)
+end
+
+-- local constants for easier access
+local SLASH = ALC["Slash"]
+local COLON = ALC["Colon"]
+local COMMA = ALC["Comma"]
+local L_PAREN = ALC["L-Parenthesis"]
+local R_PAREN = ALC["R-Parenthesis"]
+local ENTRANCE = ALC["Entrance"]
+local SUMMON = ALC["Summon"]
+
 data.maps = {
 	AlteracValleyNorth = {
-		ZoneName = { BZ["Alterac Valley"]..ALC["L-Parenthesis"]..ALC["North"]..ALC["Comma"]..FACTION_ALLIANCE..ALC["R-Parenthesis"] },
+		ZoneName = { BZ["Alterac Valley"]..L_PAREN..ALC["North"]..COMMA..FACTION_ALLIANCE..R_PAREN },
 		Location = { BZ["Alterac Mountains"] },
 		LevelRange = "51-60",
 		PlayerLimit = { 40 },
 		Acronym = L["AV"],
 		WorldMapID = 1459,
 		Faction = "Alliance",
-		{ ORNG..REPUTATION..ALC["Colon"]..BF["Stormpike Guard"] },
-		{ BLUE.."A) "..ALC["Entrance"], 10001 },
+		{ ORNG..REPUTATION..COLON..getFactionName("Stormpike Guard", 730) },
+		{ BLUE.."A) "..ENTRANCE, 10001 },
 		{ BLUE.."B) "..BZ["Dun Baldar"], 10002 },
 		{ GREN..INDENT..L["Vanndar Stormpike <Stormpike General>"] },
 		{ GREN..INDENT..L["Prospector Stonehewer"] },
 		{ _RED.."1) "..L["Dun Baldar North Bunker"], 10003 },
-		{ GREN..INDENT..L["Wing Commander Mulverick"]..ALC["L-Parenthesis"]..FACTION_HORDE..ALC["R-Parenthesis"] },
+		{ GREN..INDENT..L["Wing Commander Mulverick"]..L_PAREN..FACTION_HORDE..R_PAREN },
 		{ _RED.."2) "..L["Dun Baldar South Bunker"], 10004 },
 		{ GREN..INDENT..L["Gaelden Hammersmith <Stormpike Supply Officer>"] },
 		{ _RED.."3) "..BZ["Icewing Cavern"], 10005 },
 		{ GREN..INDENT..L["Stormpike Banner"] },
 		{ _RED.."4) "..L["Stormpike Lumber Yard"], 10006 },
-		{ GREN..INDENT..L["Wing Commander Jeztor"]..ALC["L-Parenthesis"]..FACTION_HORDE..ALC["R-Parenthesis"] },
+		{ GREN..INDENT..L["Wing Commander Jeztor"]..L_PAREN..FACTION_HORDE..R_PAREN },
 		{ _RED.."5) "..BZ["Icewing Bunker"], 10007 },
-		{ GREN..INDENT..L["Wing Commander Guse"]..ALC["L-Parenthesis"]..FACTION_HORDE..ALC["R-Parenthesis"] },
+		{ GREN..INDENT..L["Wing Commander Guse"]..L_PAREN..FACTION_HORDE..R_PAREN },
 		{ _RED.."6) "..BZ["Stonehearth Outpost"], 10008 },
 		{ GREN..INDENT..L["Captain Balinda Stonehearth <Stormpike Captain>"] },
 		{ _RED.."7) "..BZ["Stonehearth Bunker"], 10009 },
 		{ _RED.."8) "..L["Western Crater"], 10010 },
 		{ GREN..INDENT..L["Vipore's Beacon"] },
-		{ GREN..INDENT..L["Jeztor's Beacon"]..ALC["L-Parenthesis"]..FACTION_HORDE..ALC["R-Parenthesis"] },
+		{ GREN..INDENT..L["Jeztor's Beacon"]..L_PAREN..FACTION_HORDE..R_PAREN },
 		{ _RED.."9) "..L["Eastern Crater"], 10011 },
 		{ GREN..INDENT..L["Slidore's Beacon"] },
-		{ GREN..INDENT..L["Guse's Beacon"]..ALC["L-Parenthesis"]..FACTION_HORDE..ALC["R-Parenthesis"] },
+		{ GREN..INDENT..L["Guse's Beacon"]..L_PAREN..FACTION_HORDE..R_PAREN },
 		{ GREN.."1) "..BZ["Irondeep Mine"], 10012 },
 		{ GREN.."1') "..L["Arch Druid Renferal"], 10013 },
 		{ GREN.."2') "..L["Murgot Deepforge"], 10014 },
@@ -79,52 +95,52 @@ data.maps = {
 		{ GREN.."4') "..L["Stormpike Quartermaster"], 10016 },
 		{ GREN..INDENT..L["Jonivera Farmountain <General Goods>"] },
 		{ GREN..INDENT..L["Brogus Thunderbrew <Food & Drink>"] },
-		{ GREN.."5') "..L["Wing Commander Ichman"]..ALC["L-Parenthesis"]..L["Rescued"]..ALC["R-Parenthesis"], 10017 },
-		{ GREN..INDENT..L["Wing Commander Slidore"]..ALC["L-Parenthesis"]..L["Rescued"]..ALC["R-Parenthesis"] },
-		{ GREN..INDENT..L["Wing Commander Vipore"]..ALC["L-Parenthesis"]..L["Rescued"]..ALC["R-Parenthesis"] },
+		{ GREN.."5') "..L["Wing Commander Ichman"]..L_PAREN..L["Rescued"]..R_PAREN, 10017 },
+		{ GREN..INDENT..L["Wing Commander Slidore"]..L_PAREN..L["Rescued"]..R_PAREN },
+		{ GREN..INDENT..L["Wing Commander Vipore"]..L_PAREN..L["Rescued"]..R_PAREN },
 		{ GREN.."6') "..L["Stormpike Ram Rider Commander"], 10018 },
-		{ GREN.."7') "..L["Ivus the Forest Lord"]..ALC["L-Parenthesis"]..ALC["Summon"]..ALC["R-Parenthesis"], 10019 },
+		{ GREN.."7') "..L["Ivus the Forest Lord"]..L_PAREN..SUMMON..R_PAREN, 10019 },
 		{ ORNG.."1) "..L["Stormpike Aid Station"], 10020 },
 		{ ORNG.."2) "..BZ["Stormpike Graveyard"], 10021 },
 		{ ORNG.."3) "..BZ["Stonehearth Graveyard"], 10022 },
 		{ ORNG.."4) "..BZ["Snowfall Graveyard"], 10023 },
 		{ GREN..INDENT..L["Ichman's Beacon"] },
-		{ GREN..INDENT..L["Mulverick's Beacon"]..ALC["L-Parenthesis"]..FACTION_HORDE..ALC["R-Parenthesis"] },
+		{ GREN..INDENT..L["Mulverick's Beacon"]..L_PAREN..FACTION_HORDE..R_PAREN },
 	},
 	AlteracValleySouth = {
-		ZoneName = { BZ["Alterac Valley"]..ALC["L-Parenthesis"]..ALC["South"]..ALC["Comma"]..FACTION_HORDE..ALC["R-Parenthesis"] },
+		ZoneName = { BZ["Alterac Valley"]..L_PAREN..ALC["South"]..COMMA..FACTION_HORDE..R_PAREN },
 		Location = { BZ["Hillsbrad Foothills"] },
 		LevelRange = "51-60",
 		PlayerLimit = { 40 },
 		Acronym = L["AV"],
 		WorldMapID = 1459,
 		Faction = "Horde",
-		{ ORNG..REPUTATION..ALC["Colon"]..BF["Frostwolf Clan"] },
-		{ BLUE.."A) "..ALC["Entrance"]..ALC["L-Parenthesis"]..FACTION_HORDE..ALC["R-Parenthesis"], 10001 },
+		{ ORNG..REPUTATION..COLON..getFactionName("Frostwolf Clan", 729) },
+		{ BLUE.."A) "..ENTRANCE..L_PAREN..FACTION_HORDE..R_PAREN, 10001 },
 		{ BLUE.."B) "..BZ["Frostwolf Keep"], 10002 },
 		{ GREN..INDENT..L["Drek'Thar <Frostwolf General>"] },
 		{ _RED.."1) "..BZ["Iceblood Garrison"], 10003 },
 		{ GREN..INDENT..L["Captain Galvangar <Frostwolf Captain>"] },
 		{ _RED.."2) "..L["Iceblood Tower"], 10004 },
 		{ _RED.."3) "..L["Tower Point"], 10005 },
-		{ GREN..INDENT..L["Wing Commander Slidore"]..ALC["L-Parenthesis"]..FACTION_ALLIANCE..ALC["R-Parenthesis"] },
+		{ GREN..INDENT..L["Wing Commander Slidore"]..L_PAREN..FACTION_ALLIANCE..R_PAREN },
 		{ _RED.."4) "..L["West Frostwolf Tower"], 10006 },
-		{ GREN..INDENT..L["Wing Commander Ichman"]..ALC["L-Parenthesis"]..FACTION_ALLIANCE..ALC["R-Parenthesis"] },
+		{ GREN..INDENT..L["Wing Commander Ichman"]..L_PAREN..FACTION_ALLIANCE..R_PAREN },
 		{ _RED.."5) "..L["East Frostwolf Tower"], 10007 },
 		{ _RED.."6) "..BZ["Wildpaw Cavern"], 10008 },
 		{ GREN..INDENT..L["Frostwolf Banner"] },
 		{ GREN.."1) "..BZ["Coldtooth Mine"], 10009 },
-		{ GREN.."1') "..L["Lokholar the Ice Lord"]..ALC["L-Parenthesis"]..ALC["Summon"]..ALC["R-Parenthesis"], 10010 },
-		{ GREN.."2') "..L["Wing Commander Vipore"]..ALC["L-Parenthesis"]..FACTION_ALLIANCE..ALC["R-Parenthesis"], 10011 },
+		{ GREN.."1') "..L["Lokholar the Ice Lord"]..L_PAREN..SUMMON..R_PAREN, 10010 },
+		{ GREN.."2') "..L["Wing Commander Vipore"]..L_PAREN..FACTION_ALLIANCE..R_PAREN, 10011 },
 		{ GREN..INDENT..L["Jotek"] },
 		{ GREN..INDENT..L["Smith Regzar"] },
 		{ GREN..INDENT..L["Primalist Thurloga"] },
 		{ GREN.."3') "..L["Frostwolf Stable Master <Stable Master>"], 10012 },
 		{ GREN..INDENT..L["Frostwolf Wolf Rider Commander"] },
 		{ GREN.."4') "..L["Frostwolf Quartermaster"], 10013 },
-		{ GREN.."5') "..L["Wing Commander Guse"]..ALC["L-Parenthesis"]..L["Rescued"]..ALC["R-Parenthesis"], 10014 },
-		{ GREN..INDENT..L["Wing Commander Jeztor"]..ALC["L-Parenthesis"]..L["Rescued"]..ALC["R-Parenthesis"] },
-		{ GREN..INDENT..L["Wing Commander Mulverick"]..ALC["L-Parenthesis"]..L["Rescued"]..ALC["R-Parenthesis"] },
+		{ GREN.."5') "..L["Wing Commander Guse"]..L_PAREN..L["Rescued"]..R_PAREN, 10014 },
+		{ GREN..INDENT..L["Wing Commander Jeztor"]..L_PAREN..L["Rescued"]..R_PAREN },
+		{ GREN..INDENT..L["Wing Commander Mulverick"]..L_PAREN..L["Rescued"]..R_PAREN },
 		{ ORNG.."1) "..BZ["Iceblood Graveyard"], 10015 },
 		{ ORNG.."2) "..BZ["Frostwolf Graveyard"], 10016 },
 		{ ORNG.."3) "..L["Frostwolf Relief Hut"], 10017 },
@@ -136,10 +152,12 @@ data.maps = {
 		PlayerLimit = { 15 },
 		Acronym = L["AB"],
 		WorldMapID = 1461,
-		{ ORNG..REPUTATION..ALC["Colon"]..BF["The League of Arathor"]..ALC["L-Parenthesis"]..FACTION_ALLIANCE..ALC["R-Parenthesis"] },
-		{ ORNG..REPUTATION..ALC["Colon"]..BF["The Defilers"]..ALC["L-Parenthesis"]..FACTION_HORDE..ALC["R-Parenthesis"] },
-		{ BLUE.."A) "..BZ["Trollbane Hall"]..ALC["L-Parenthesis"]..FACTION_ALLIANCE..ALC["R-Parenthesis"], 10001 },
-		{ BLUE.."B) "..BZ["Defiler's Den"]..ALC["L-Parenthesis"]..FACTION_HORDE..ALC["R-Parenthesis"], 10002 },
+		{ isAlliance and
+			ORNG..REPUTATION..COLON..getFactionName("The League of Arathor", 509)..L_PAREN..FACTION_ALLIANCE..R_PAREN 
+			or
+			ORNG..REPUTATION..COLON..getFactionName("The Defilers", 510)..L_PAREN..FACTION_HORDE..R_PAREN },
+		{ BLUE.."A) "..BZ["Trollbane Hall"]..L_PAREN..FACTION_ALLIANCE..R_PAREN, 10001 },
+		{ BLUE.."B) "..BZ["Defiler's Den"]..L_PAREN..FACTION_HORDE..R_PAREN, 10002 },
 		{ GREN.."1) "..BZ["Stables"], 10003 },
 		{ GREN.."2) "..BZ["Gold Mine"], 10004 },
 		{ GREN.."3) "..BZ["Blacksmith"], 10005 },
@@ -148,25 +166,27 @@ data.maps = {
 	},
 	WarsongGulch = {
 		ZoneName = { BZ["Warsong Gulch"] },
-		Location = { BZ["Ashenvale"]..ALC["Slash"]..BZ["Northern Barrens"] },
+		Location = { BZ["Ashenvale"]..SLASH..BZ["Northern Barrens"] },
 		LevelRange = "10-60",
 		PlayerLimit = { 10 },
 		Acronym = L["WSG"],
 		WorldMapID = 1460,
-		{ ORNG..REPUTATION..ALC["Colon"]..BF["Silverwing Sentinels"]..ALC["L-Parenthesis"]..FACTION_ALLIANCE..ALC["R-Parenthesis"] },
-		{ ORNG..REPUTATION..ALC["Colon"]..BF["Warsong Outriders"]..ALC["L-Parenthesis"]..FACTION_HORDE..ALC["R-Parenthesis"] },
-		{ BLUE.."A) "..BZ["Silverwing Hold"]..ALC["L-Parenthesis"]..FACTION_ALLIANCE..ALC["R-Parenthesis"], 10001 },
-		{ BLUE.."B) "..BZ["Warsong Lumber Mill"]..ALC["L-Parenthesis"]..FACTION_HORDE..ALC["R-Parenthesis"], 10002 },
+		{ isAlliance and
+			ORNG..REPUTATION..COLON..getFactionName("Silverwing Sentinels", 890)..L_PAREN..FACTION_ALLIANCE..R_PAREN
+			or
+			ORNG..REPUTATION..COLON..getFactionName("Warsong Outriders", 889)..L_PAREN..FACTION_HORDE..R_PAREN },
+		{ BLUE.."A) "..BZ["Silverwing Hold"]..L_PAREN..FACTION_ALLIANCE..R_PAREN, 10001 },
+		{ BLUE.."B) "..BZ["Warsong Lumber Mill"]..L_PAREN..FACTION_HORDE..R_PAREN, 10002 },
 	},
 	DarkspearIslands = {
 		-- map ID: 2997, uiMapID: 2524, parent MapID: 1414
 		ZoneName = { BZ["Darkspear Islands"] },
 		Location = { BZ["Darkspear Islands"] },
-		LevelRange = "30-60"..ALC["L-Parenthesis"]..L["Span of 5"]..ALC["R-Parenthesis"]..ALC["Slash"].."60",
+		LevelRange = "30-60"..L_PAREN..L["Span of 5"]..R_PAREN..SLASH.."60",
 		PlayerLimit = {15},
 		WorldMapID = 2524,
-		{ BLUE.."A) "..ALC["Entrance"]..ALC["L-Parenthesis"]..FACTION_ALLIANCE..ALC["R-Parenthesis"], 10001 },
-		{ BLUE.."B) "..ALC["Entrance"]..ALC["L-Parenthesis"]..FACTION_HORDE..ALC["R-Parenthesis"], 10002 },
+		{ BLUE.."A) "..ENTRANCE..L_PAREN..FACTION_ALLIANCE..R_PAREN, 10001 },
+		{ BLUE.."B) "..ENTRANCE..L_PAREN..FACTION_HORDE..R_PAREN, 10002 },
 		{ _RED.."1) "..L["Flag"], 10003 },
 		{ GREN.."1) "..BZ["Shipwreck Cove"], 10004 },
 		{ GREN.."2) "..BZ["Abandoned Tower"], 10005 },
